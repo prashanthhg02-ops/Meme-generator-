@@ -1,4 +1,4 @@
-# Meme-generator-
+# Meme-generator
 1. Project Definition
 
 A Meme Generator is a web application that allows users to create funny and creative memes by selecting an image and adding custom text at the top and bottom. It is built using HTML, CSS, and JavaScript to provide an interactive and user-friendly experience.
