@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meme Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>Meme Generator</h1>
+      <p class="subtitle">Upload an image (or use a sample), add captions, then download.</p>
+    </header>
+
+    <section class="panel">
+      <div class="controls">
+        <div class="field">
+          <label for="fileInput">Image</label>
+          <input id="fileInput" type="file" accept="image/*" />
+          <div class="hint">Tip: works best with images that already have some background contrast.</div>
+        </div>
+
+        <div class="field">
+          <label for="templateSelect">Sample</label>
+          <select id="templateSelect">
+            <option value="">— Choose —</option>
+            <option value="sample1">Happiness</option>
+            <option value="sample2">Programming</option>
+            <option value="sample3">Chill</option>
+          </select>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="topText">Top text</label>
+            <input id="topText" type="text" maxlength="60" value="TOP TEXT" />
+          </div>
+          <div class="field">
+            <label for="bottomText">Bottom text</label>
+            <input id="bottomText" type="text" maxlength="60" value="BOTTOM TEXT" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="fontSize">Font size</label>
+            <input id="fontSize" type="range" min="20" max="120" value="64" />
+            <output id="fontSizeOut">64</output>
+          </div>
+          <div class="field">
+            <label for="strokeWidth">Stroke width</label>
+            <input id="strokeWidth" type="range" min="1" max="12" value="6" />
+            <output id="strokeWidthOut">6</output>
+          </div>
+          <div class="field">
+            <label for="textColor">Text color</label>
+            <input id="textColor" type="color" value="#ffffff" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="topY">Top Y</label>
+            <input id="topY" type="range" min="0" max="80" value="10" />
+            <output id="topYOut">10</output>
+          </div>
+          <div class="field">
+            <label for="bottomY">Bottom Y</label>
+            <input id="bottomY" type="range" min="0" max="80" value="10" />
+            <output id="bottomYOut">10</output>
+          </div>
+          <div class="field">
+            <label for="capsToggle">Caps</label>
+            <button id="capsToggle" class="btn" type="button">ON</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="randomize" class="btn" type="button">Random captions</button>
+          <button id="download" class="btn primary" type="button">Download PNG</button>
+          <button id="reset" class="btn" type="button">Reset</button>
+        </div>
+      </div>
+
+      <div class="previewWrap">
+        <div class="previewHeader">
+          <span>Preview</span>
+          <span class="muted" id="imgStatus">No image selected</span>
+        </div>
+        <div class="preview" aria-label="Meme preview">
+          <canvas id="memeCanvas" width="900" height="540"></canvas>
+          <div class="overlayHint">Load an image to start</div>
+        </div>
+        <div class="footerNote">Download uses the same canvas output.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
+
